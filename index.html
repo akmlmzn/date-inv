@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let's Make Memories | Our Special Day</title>
+    <!-- Google Fonts & FontAwesome for Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #d4a373;
+            --secondary: #faedcd;
+            --dark: #4a4e69;
+            --light: #fefae0;
+            --bg: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .invitation-card {
+            background: white;
+            width: 100%;
+            max-width: 650px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border: 1px solid rgba(212, 163, 115, 0.2);
+            position: relative;
+        }
+
+        /* Hero Header */
+        .header {
+            background: linear-gradient(135deg, #faedcd 0%, #fefae0 100%);
+            padding: 50px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            width: 30px;
+            height: 30px;
+            background: white;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #b58252;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #6c757d;
+        }
+
+        .heart-icon {
+            color: #e63946;
+            font-size: 1.5rem;
+            margin-top: 15px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        /* Timeline Container */
+        .content {
+            padding: 40px 30px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        /* The line in the middle/left */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background-color: var(--secondary);
+            top: 0;
+            bottom: 0;
+            left: 25px;
+            margin-left: -1px;
+        }
+
+        /* Timeline Item */
+        .item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .item:last-child {
+            margin-bottom: 10px;
+        }
+
+        /* Circle indicator on the line */
+        .item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            left: 25px;
+            top: 15px;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            background-color: white;
+            border: 3px solid var(--primary);
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .item:hover::after {
+            background-color: var(--primary);
+            scale: 1.2;
+        }
+
+        /* Time Label */
+        .time-badge {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 5px;
+            background: rgba(214, 163, 115, 0.1);
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+
+        /* Location/Activity Title */
+        .activity-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .activity-title i {
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .description {
+            font-size: 0.95rem;
+            color: #6c757d;
+            font-weight: 300;
+        }
+
+        /* Footer RSVP button */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #fafafa;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .rsvp-btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(214, 163, 115, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .rsvp-btn:hover {
+            background-color: #b58252;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(214, 163, 115, 0.4);
+        }
+
+        /* Heartbeat Animation */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .header h1 { font-size: 2rem; }
+            .content { padding: 30px 15px; }
+            .item { padding: 10px 10px 10px 45px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invitation-card">
+        <!-- Header Section -->
+        <div class="header">
+            <h1>Let's Make Memories</h1>
+            <p>An Invitation to a Perfect Day Out</p>
+            <div class="heart-icon"><i class="fa-solid fa-heart"></i></div>
+        </div>
+
+        <!-- Itinerary Timeline Section -->
+        <div class="content">
+            <div class="timeline">
+                
+                <!-- Step 1 -->
+                <div class="item">
+                    <span class="time-badge">09:30 AM - 10:30 AM</span>
+                    <div class="activity-title">
+                        <i class="fa-solid fa-utensils"></i> Sarapan Pagi @ Village Park
+                    </div>
+                    <p class="description">Memulakan hari kita dengan menu ikonik Malaysia—Nasi Lemak Ayam Goreng yang rangup dan padu!</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="item">
+                    <span class="time-badge">11:15 AM - 12:45 PM</span>
+                    <div class="activity-title">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Seni Digital @ Immersify KL
+                    </div>
+                    <p class="description">Meneroka dunia magis berdua dalam ruang pameran seni digital interaktif yang penuh dengan lampu abstrak.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="item">
+                    <span class="time-badge">01:00 PM - 01:45 PM</span>
+                    <div class="activity-title">
+                        <i class="fa-solid fa-camera-retro"></i> Sesi Bergambar @ Photoism LaLaport
+                    </div>
+                    <p class="description">Singgah ke studio gaya Korea untuk mengabadikan memori manis, comel, dan kelakar kita hari ini.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="item">
+                    <span class="time-badge">02:15 PM - 03:30 PM</span>
+                    <div class="activity-title">
+                        <i class="fa-solid fa-bowl-food"></i> Makan Tengah Hari @ Rumah Makan Nasi Kampung
+                    </div>
+                    <p class="description">Lauk-pauk tradisi Melayu asli yang mengenyangkan perut sebelum kita meneruskan pengembaraan.</p>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="item">
+                    <span class="time-badge">04:15 PM - 05:30 PM</span>
+                    <div class="activity-title">
+                        <i class="fa-solid fa-cake-slice"></i> Dessert Time @ Labelle Bakehouse
+                    </div>
+                    <p class="description">Sesi santai minum petang sambil melayan pastri premium dan kopi hangat dalam suasana kafe yang estetik.</p>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="item">
+                    <span class="time-badge">05:45 PM</span>
+                    <div class="activity-title">
+                        <i class="fa-solid fa-car-side"></i> Homeward Bound
+                    </div>
+                    <p class="description">Selesai trip! Masa untuk pulang membawa perut yang kenyang dan hati yang gembira.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Interactive RSVP Button -->
+        <div class="footer">
+            <button class="rsvp-btn" onclick="sayYes()">SAY YES TO THIS DATE</button>
+        </div>
+    </div>
+
+    <!-- Fun simple alert script when clicked -->
+    <script>
+        function sayYes() {
+            alert("Yay! 🥰 I can't wait for our date. See you soon!");
+        }
+    </script>
+
+</body>
+</html>
